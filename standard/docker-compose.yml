@@ -14,6 +14,7 @@ x-ignition-opts:
   &ignition-opts
   <<: *default-logging
   image: inductiveautomation/ignition:${IGNITION_VERSION:-latest}
+  user: "2003:${IGNITION_UID:-2003}"
   env_file: gw-init/gateway.env
   secrets:
     - gateway-admin-password
