@@ -1,0 +1,32 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "onToolCalled.py"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-03-15T02:55:24Z"
+    },
+    "description": "Updates configuration properties on an existing Ignition tag, such as opcItemPath, expression, tooltip, engUnit, etc.",
+    "title": "write-tag-config",
+    "parameters": [
+      {
+        "name": "tag_path",
+        "description": "Full path to the tag to update, e.g. \u0027[default]SimulatedTurbines/Turbine_01/Turbine Conditions/WIND_SPEED\u0027",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "config",
+        "description": "Dict of properties to update on the tag. Always include \"valueSource\" when changing \nhow a tag gets its value. Common patterns:\n\n1. OPC source (pointing to a simulator or real device):\n{\n    \"valueSource\": \"opc\",\n    \"opcServer\": \"Ignition OPC UA Server\",\n    \"opcItemPath\": \"ns\u003d1;s\u003d[generic_test]Realistic/Realistic0\"\n}\nIMPORTANT: opcItemPath format is \"ns\u003d1;s\u003d[provider]folder/tagname\" — do NOT use \n\"[default]\" in the opcItemPath, use the provider name without \"default\" \ne.g. \"[generic_test]\" not \"[default]_generic_test_\"\n\n2. Expression source with scaling:\n{\n    \"valueSource\": \"expr\",\n    \"expression\": \"toFloat({[default]_generic_test_/Realistic/Realistic0} / 100.0 * 25.0)\",\n    \"formatString\": \"#0.0\",\n    \"engUnit\": \"m/s\"\n}\nExpression scaling patterns:\n- Realistic/Ramp (0-100) to range 0-X:        value / 100.0 * X\n- Realistic/Ramp (0-100) to range MIN-MAX:     value / 100.0 * (MAX - MIN) + MIN\n- Sine (-100 to +100) to range 0-X:            abs(value) / 100.0 * X\n- Sine (-100 to +100) to direction (0-360°):   abs(value + 100.0) / 200.0 * 360.0\n- Always wrap in toFloat() to ensure correct data type\n- Always wrap in abs() if value must never be negative\n\n3. Constant expression (e.g. for COMMS_LOSS in simulation):\n{\n    \"valueSource\": \"expr\",\n    \"expression\": \"false\"\n}\n\n4. Format strings reference:\n- \"#0\"     \u003d whole numbers (degrees, counts)\n- \"#0.0\"   \u003d 1 decimal (temperature, speed, current)\n- \"#0.00\"  \u003d 2 decimals (pressure)\n- \"#0.000\" \u003d 3 decimals (power, frequency, power factor)",
+        "type": "object",
+        "required": true
+      }
+    ],
+    "lastModificationSignature": "421ac47b4a25321d536285d750f2f59d4f6e068e13771f4871d5234a23243d59"
+  }
+}

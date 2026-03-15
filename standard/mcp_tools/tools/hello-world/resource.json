@@ -1,0 +1,19 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "onToolCalled.py"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-03-14T23:24:11Z"
+    },
+    "description": "Use this tool to confirm you can talk with the ignition mcp instance",
+    "title": "hello-world",
+    "parameters": [],
+    "lastModificationSignature": "6d95d030e0a8d38cee5b238a15dbcd9f49f830d24be2c966ae3e454022f7d4b1"
+  }
+}

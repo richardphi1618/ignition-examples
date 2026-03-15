@@ -1,0 +1,38 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "onToolCalled.py"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-03-15T02:55:24Z"
+    },
+    "description": "when you need to create an instance of a udt definition use this tool. ",
+    "title": "create-udt-instance",
+    "parameters": [
+      {
+        "name": "udt_type_path",
+        "description": "Full path to the UDT type definition, e.g. \u0027[default]_types_/Apex Standards/Turbine\u0027",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "instance_path",
+        "description": "Full path for the new instance including its name, e.g. \u0027[default]SimulatedTurbines/Turbine_01\u0027",
+        "type": "string",
+        "required": true
+      },
+      {
+        "name": "overrides",
+        "description": "Optional dict of property overrides for the instance. Pass empty dict {} if none needed.",
+        "type": "object",
+        "required": true
+      }
+    ],
+    "lastModificationSignature": "c45611d78ba4579bcc4bd121a1df9ef9276379d0cd28c1a599b41e5ff9654a06"
+  }
+}

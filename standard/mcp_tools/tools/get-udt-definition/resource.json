@@ -1,0 +1,26 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "onToolCalled.py"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-03-15T02:55:24Z"
+    },
+    "description": "",
+    "title": "get-udt-definition",
+    "parameters": [
+      {
+        "name": "udt_path",
+        "description": "the path for the udt definition",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "lastModificationSignature": "79e8cec2fee1851a3a9e303c7fdd0643f2f02a10ec9aa4563ced26bc63b168f9"
+  }
+}

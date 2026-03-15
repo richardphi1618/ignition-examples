@@ -1,0 +1,18 @@
+{
+    "title": "Testing",
+    "version": "1.0.0",
+    "permissions": {
+      "type": "AllOf",
+      "securityLevels": [
+        {
+          "children": [],
+          "name": "Authenticated"
+        }
+      ]
+    },
+    "tools": {
+      "project/i3x": "*"
+    },
+    "resources": {},
+    "prompts": {}
+  }

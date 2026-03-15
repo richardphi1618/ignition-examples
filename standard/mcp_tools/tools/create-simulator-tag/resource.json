@@ -1,0 +1,32 @@
+{
+  "scope": "G",
+  "version": 1,
+  "restricted": false,
+  "overridable": true,
+  "files": [
+    "onToolCalled.py"
+  ],
+  "attributes": {
+    "lastModification": {
+      "actor": "admin",
+      "timestamp": "2026-03-15T02:46:36Z"
+    },
+    "description": "when you need to create a new simulator tag this is the tool to use. ",
+    "title": "create-simulator-tag",
+    "parameters": [
+      {
+        "name": "tag_config",
+        "description": "A dictionary of tag configuration properties. \n\nIMPORTANT: Do NOT use valueSource \"sim\" — this causes Error_Configuration in most \nIgnition setups. Instead use one of these two approaches:\n\n1. OPC source pointing to a _generic_test_ simulator tag:\n{\n    \"name\": \"MyTag\",\n    \"tagType\": \"AtomicTag\",\n    \"dataType\": \"Float4\",\n    \"valueSource\": \"opc\",\n    \"opcServer\": \"Ignition OPC UA Server\",\n    \"opcItemPath\": \"ns\u003d1;s\u003d[generic_test]Realistic/Realistic0\",\n    \"engUnit\": \"m/s\",\n    \"tooltip\": \"My tag description\"\n}\n\n2. Expression source with scaled value:\n{\n    \"name\": \"MyTag\",\n    \"tagType\": \"AtomicTag\",\n    \"dataType\": \"Float4\",\n    \"valueSource\": \"expr\",\n    \"expression\": \"toFloat({[default]_generic_test_/Realistic/Realistic0} / 100.0 * 25.0)\",\n    \"engUnit\": \"m/s\",\n    \"formatString\": \"#0.0\",\n    \"tooltip\": \"My tag description\"\n}\n\nAvailable _generic_test_ sources:\n- Realistic/Realistic0-9  (smooth realistic variation, 0-100)\n- Sine/Sine0-9            (sine wave, -100 to +100) — use abs() if value must be positive\n- Ramp/Ramp0-9            (linear ramp, 0-100)\n- Random/RandomInteger1-2, RandomDouble1-2, etc.\n\nFor direction tags (0-360°) using Sine sources, always use:\ntoFloat(abs({source} + 100.0) / 200.0 * 360.0)",
+        "type": "object",
+        "required": true
+      },
+      {
+        "name": "tag_path",
+        "description": "Full path for the tag including its name, e.g. \"[default]MySimulator/MyTag\". IMPORTANT: The tool splits this path automatically — the last segment becomes the tag name and everything before it becomes the basePath. Do NOT pass just a folder path — always include the tag name as the final segment.",
+        "type": "string",
+        "required": true
+      }
+    ],
+    "lastModificationSignature": "f12ccad6faa4d1ccde22b36628387336807ef5df0613bb4fb21d550f88bbcb58"
+  }
+}
